@@ -1,97 +1,34 @@
+# AlsManagerBot · Telegram group management
 
-AlsManagerBot
-=============
+This project pairs an aiogram bot with a FastAPI dashboard and a Vue frontend. The bot routes incoming Telegram events to handlers, while the dashboard provides a separate interface for group administration.
 
-A lightweight Telegram group management bot and dashboard. This repository contains the bot back-end, handler modules, simple front-end dashboard, and supporting scripts for deploying and running the project.
+## Explore the code
 
-Key Features
-------------
-- Group moderation handlers and security plugins
-- Simple web dashboard (Vite + Vue) for monitoring and configuration
-- Modular handlers and plugin manager for extending behavior
+| Task | Start here |
+| --- | --- |
+| Follow bot startup and handler registration | [bot.py](bot.py) |
+| Inspect the plugin loader | [core/plugin_manager.py](core/plugin_manager.py) |
+| Understand group moderation | [Group handler](handlers/group_moderator.py) and [security module](modules/security) |
+| Trace the dashboard | [FastAPI entry point](dashboard.py) and [Vue application](frontend) |
+| Review storage behavior | [Database module](database.py) |
 
-Repository layout
------------------
-- `bot.py`, `bot.ipynb` — main bot runner and notebook
-- `dashboard.py` — web dashboard entry (Python server)
-- `core/` — bot runtime and plugin manager
-- `handlers/` — message and group handlers
-- `modules/` — modular features (security, etc.)
-- `frontend/` — Vite + Vue frontend for the dashboard
-- `tg/` — canned message templates
-- `requirements.txt` — Python dependencies
+## Local development
 
-Requirements
-------------
-- Python 3.8+ recommended
-- Node.js (for frontend, if you want to run the dashboard locally)
-- Install Python packages:
+Use a disposable checkout with an empty local database, a dedicated test bot and a group you administer. Review the configuration, storage paths and logging destinations before startup. Keep tokens outside version control and never reuse a live chat database or a production session for testing.
+
+Install the Python dependencies inside a virtual environment. The frontend uses Node.js and npm.
 
 ```bash
-pip install -r requirements.txt
-```
-
-Configuration
--------------
-- Create a `.env` file in the project root with required secrets and tokens. Typical entries:
-
-```text
-TELEGRAM_BOT_TOKEN=your_bot_token
-DATABASE_URL=sqlite:///data.db
-# other service API keys
-```
-
-Important: Do NOT commit `.env` or any secrets to git. This repository already removes `.env` from commits and includes it in `.gitignore`.
-
-Running the bot
----------------
-- Run the bot process:
-
-```bash
-python bot.py
-```
-
-- Run the dashboard (server):
-
-```bash
-python dashboard.py
-```
-
-Frontend (dashboard)
---------------------
-From the `frontend/` folder:
-
-```bash
+python -m venv .venv
+# Activate .venv in the current shell before continuing.
+python -m pip install -r requirements.txt
 cd frontend
 npm install
 npm run dev
 ```
 
-Tests
------
-- A simple test script is provided: `test_bot.py`. Run it with:
+Once the test configuration is in place, run `python dashboard.py` and `python bot.py` in separate terminals from the repository root. Each terminal needs the virtual environment activated.
 
-```bash
-python test_bot.py
-```
+## First check
 
-Security notes
---------------
-- Keep API keys and tokens out of version control.
-- Rotate any keys accidentally pushed and follow GitHub push-protection guidance if a blocked push occurs.
-
-Contributing
-------------
-- Open issues or pull requests. Follow the existing code style and add tests for new behavior.
-
-License & Acknowledgements
---------------------------
-- Add a license file if you want to open-source the project (e.g., MIT).
-- Acknowledge any third-party libraries in `requirements.txt` and `frontend/package.json`.
-
----
-
-If you want, I can also:
-- Translate this README to Arabic.
-- Add a sample `.env.example` file with placeholder keys.
-- Create a minimal `LICENSE` file (MIT).
+Use synthetic messages in the test group to check how a normal message and a message subject to a moderation rule reach the appropriate handler. Review [test_bot.py](test_bot.py) for external dependencies before running it. Keep personal messages and credentials out of issue reports.
